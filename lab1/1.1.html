@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота</title>
+    <script>
+        function calculation() {
+            let x = 12;
+            let y = 5;
+            let z = 3;
+            let result = 1 - y - x - z;
+            alert(result);
+        }
+
+        function updateStatus(message) {
+            document.getElementById('status_field').value = message;
+        }
+
+        function calculateBranching() {
+            let x = parseFloat(document.getElementById('val_x').value);
+            let y = parseFloat(document.getElementById('val_y').value);
+            let F;
+
+            if (isNaN(x) || isNaN(y)) {
+                alert("Будь ласка, введіть числові значення для x та y.");
+                return;
+            }
+
+            if (x > 0 && y < 0) {
+                F = -3 * x + Math.pow(y, 3);
+            } else if ((x * y - x) < 3) {
+                F = x + y - (Math.pow(x, 2) * y);
+            } else {
+                F = Math.pow(x, 2) + Math.pow(y, 2);
+            }
+
+            document.getElementById('result_f').value = F;
+        }
+
+        function factorial(n) {
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        function calculateSeries() {
+            let x = parseFloat(document.getElementById('series_x').value);
+            let y = parseFloat(document.getElementById('series_y').value);
+
+            if (isNaN(x) || isNaN(y)) {
+                alert("Будь ласка, введіть числові значення для x та y.");
+                return;
+            }
+
+            let sum = 0;
+            let numerator = x + 2 * x * y - Math.pow(y, 2); 
+
+            for (let i = 2; i <= 5; i++) {
+                let sign = Math.pow(-1, i + 1);
+                let denominator = factorial(i + 1);
+                sum += sign * (numerator / denominator);
+            }
+
+            document.getElementById('result_series').innerHTML = "Результат: " + sum.toFixed(7);
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Простые ссылки справа, как на фото -->
+    <div style="position: absolute; top: 20px; right: 20px; text-align: left;">
+        <a href="ex6.html">Лабораторна робота 6</a><br>
+        <a href="ex7.html">Лабораторна робота 7</a>
+    </div>
+
+    <h3>Завдання 1</h3>
+    <p>Це звичайний HTML абзац.</p>
+    <script>
+        document.write("Привіт! Мене звати Андрій, студент групи ІПЗ-22.");
+    </script>
+    <p>Знову звичайний HTML абзац.</p>
+    <form>
+        <input type="button" value="Click me" onClick="alert('Я народився 10.12.2007 року в місті Трускавець')">
+    </form>
+
+    <h3>Завдання 2</h3>
+    <form>
+        <input type="button" value="Calculate" onClick="calculation()">
+    </form>
+
+    <h3>Завдання 3</h3>
+    <form id="clothing_form">
+        <label for="item_name">Назва товару :</label><br>
+        <input type="text" id="item_name" size="80" value="Класичний чоловічий костюм" 
+               onBlur="updateStatus('Поле вводу товару втратило фокус (onBlur)');" 
+               onSelect="updateStatus('Текст у полі вводу товару виділено (onSelect)');"><br><br>
+
+        <label for="status_field">Реакція на подію:</label><br>
+        <input type="text" id="status_field" size="80" placeholder="Тут з'явиться повідомлення..." readonly>
+    </form>
+
+    <h3>Завдання 4</h3>
+    <form id="branching_form">
+        <label for="val_x">x:</label>
+        <input type="number" id="val_x" value="10" step="any"><br>
+        
+        <label for="val_y">y:</label>
+        <input type="number" id="val_y" value="-2" step="any"><br><br>
+        
+        <input type="button" value="Розрахувати" onClick="calculateBranching()"><br><br>
+        
+        <label for="result_f">Результат F:</label>
+        <input type="text" id="result_f" readonly>
+    </form>
+
+    <h3>Завдання 5</h3>
+    <form id="series_form">
+        <label for="series_x">x:</label>
+        <input type="number" id="series_x" value="10" step="any"><br>
+        
+        <label for="series_y">y:</label>
+        <input type="number" id="series_y" value="-2" step="any"><br><br>
+        
+        <span id="result_series">Результат: </span><br><br>
+        <input type="button" value="Розрахувати" onClick="calculateSeries()">
+    </form>
+
+</body>
+</html>

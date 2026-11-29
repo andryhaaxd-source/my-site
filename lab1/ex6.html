@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<HTML> 
+<HEAD> 
+<meta charset="UTF-8">
+<TITLE>Облік товарів</TITLE>
+<SCRIPT LANGUAGE='JavaScript'> 
+let product = ["Ананас", "Абрикос", "Апельсин", "Авокадо"];
+let quantity = [50, 120, 30, 80]; 
+let cost = [150, 80, 200, 120]; 
+
+let currentProductIndex = -1; 
+
+function fun1() { 
+    let searchName = document.form1.name_prod.value;
+    
+    currentProductIndex = product.indexOf(searchName);
+    
+    if (currentProductIndex !== -1) {
+        document.form1.output_quantity.value = quantity[currentProductIndex];
+        document.form1.output_cost.value = cost[currentProductIndex];
+        document.getElementById("total_output").innerHTML = ""; 
+    } else {
+        document.form1.output_quantity.value = "Не знайдено";
+        document.form1.output_cost.value = "Не знайдено";
+        currentProductIndex = -1;
+    }
+}
+
+function fun2() { 
+    if (currentProductIndex !== -1) {
+        let totalSum = quantity[currentProductIndex] * cost[currentProductIndex];
+        document.getElementById("total_output").innerHTML = "<b>Загальна сума для товару «" + product[currentProductIndex] + "» становить:</b> " + totalSum + " грн.";
+    } else {
+        document.getElementById("total_output").innerHTML = "<b style='color:red;'>Спочатку знайдіть наявний товар!</b>";
+    }
+}
+</SCRIPT> 
+</HEAD>
+<BODY>
+<a href="index.html">До списку завдань</a> 
+<FORM NAME="form1">
+    <p>Введіть назву товару (Ананас, Абрикос, Апельсин, Авокадо):</p>
+    <INPUT TYPE="text" NAME="name_prod"> 
+    <INPUT TYPE="button" VALUE="Наявна кількість і вартість" onClick="fun1()">
+    <BR><BR>
+    
+    Наявна кількість на складі: 
+    <INPUT TYPE="text" SIZE="20" NAME="output_quantity" readonly> 
+    <BR><BR>
+    Вартість за одиницю: 
+    <INPUT TYPE="text" SIZE="20" NAME="output_cost" readonly>
+    <BR><BR>
+    
+    <INPUT TYPE="button" VALUE="Загальна сума" onClick="fun2()">
+</FORM> 
+<BR>
+<div id="total_output" style="font-size: 18px; margin-top: 15px;"></div>
+
+</BODY> 
+</HTML>
