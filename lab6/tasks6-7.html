@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №6. Завдання 6-7</TITLE>
+<LINK REL="stylesheet" HREF="style.css">
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №6. Завдання 6-7</h1>
+
+<h2>Завдання 6. Перевірка на спам</h2>
+<div class="box">
+    <p class="task">Функція повертає true, якщо рядок містить спам: «100% безкоштовно», «збільшення продажів», «тільки сьогодні», «не видаляйте».</p>
+    <label for="t6_str">Введіть рядок:</label>
+    <input type="text" id="t6_str" value="Тільки сьогодні знижка 50%!">
+    <br><button class="btn" id="t6_btn">Перевірити</button>
+    <div class="result" id="t6_result"></div>
+</div>
+
+<h2>Завдання 7. Скорочення рядка</h2>
+<div class="box">
+    <p class="task">Якщо рядок довший за максимальну довжину, зайві символи відкидаються і додаються три крапки (вони входять у максимальну довжину). Приклад: truncate("Hello, world!", 8) → "Hello..."</p>
+    <label for="t7_str">Введіть рядок:</label>
+    <input type="text" id="t7_str" value="Hello, world!">
+    <label for="t7_max">Максимальна довжина:</label>
+    <input type="number" id="t7_max" class="short" min="1" value="8">
+    <br><button class="btn" id="t7_btn">Скоротити</button>
+    <div class="result" id="t7_result"></div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+let spamWords = ["100% безкоштовно", "збільшення продажів", "тільки сьогодні", "не видаляйте"];
+
+function checkSpam(str) {
+    let lower = str.toLowerCase();
+    for (let i = 0; i < spamWords.length; i++) {
+        if (lower.includes(spamWords[i])) return true;
+    }
+    return false;
+}
+
+function truncate(str, maxLength) {
+    if (str.length <= maxLength) return str;
+    if (maxLength <= 3) return "...".slice(0, maxLength);
+    return str.slice(0, maxLength - 3) + "...";
+}
+
+document.getElementById("t6_btn").addEventListener("click", function () {
+    let isSpam = checkSpam(document.getElementById("t6_str").value);
+    let result = document.getElementById("t6_result");
+    result.className = isSpam ? "result error" : "result";
+    result.textContent = "checkSpam: " + isSpam + (isSpam ? " — рядок містить спам" : " — спаму не знайдено");
+});
+
+document.getElementById("t7_btn").addEventListener("click", function () {
+    let str = document.getElementById("t7_str").value;
+    let max = parseInt(document.getElementById("t7_max").value);
+    let result = document.getElementById("t7_result");
+
+    if (isNaN(max) || max < 1) {
+        result.className = "result error";
+        result.textContent = "Введіть додатне ціле число для максимальної довжини!";
+        return;
+    }
+
+    result.className = "result";
+    result.textContent = "Результат: \"" + truncate(str, max) + "\"";
+});
+</SCRIPT>
+</BODY>
+</HTML>

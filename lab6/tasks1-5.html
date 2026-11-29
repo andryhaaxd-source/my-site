@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №6. Завдання 1-5</TITLE>
+<LINK REL="stylesheet" HREF="style.css">
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №6. Завдання 1-5</h1>
+
+<h2>Завдання 1. Довжина рядка</h2>
+<div class="box">
+    <p class="task">Функція приймає рядок і повертає його довжину.</p>
+    <label for="t1_str">Введіть рядок:</label>
+    <input type="text" id="t1_str" value="Hello world">
+    <br><button class="btn" id="t1_btn">Обчислити довжину</button>
+    <div class="result" id="t1_result"></div>
+</div>
+
+<h2>Завдання 2. Верхній і нижній регістр</h2>
+<div class="box">
+    <p class="task">Функція приймає рядок і повертає його у верхньому та нижньому регістрі.</p>
+    <label for="t2_str">Введіть рядок:</label>
+    <input type="text" id="t2_str" value="Hello World">
+    <br><button class="btn" id="t2_btn">Перетворити</button>
+    <div class="result" id="t2_result"></div>
+</div>
+
+<h2>Завдання 3. Індекс першого входження символу</h2>
+<div class="box">
+    <p class="task">Функція приймає рядок і символ та повертає індекс першого входження символу (або -1, якщо його немає).</p>
+    <label for="t3_str">Введіть рядок:</label>
+    <input type="text" id="t3_str" value="hello world">
+    <label for="t3_ch">Введіть символ:</label>
+    <input type="text" id="t3_ch" class="short" maxlength="1" value="o">
+    <br><button class="btn" id="t3_btn">Знайти</button>
+    <div class="result" id="t3_result"></div>
+</div>
+
+<h2>Завдання 4. Кількість входжень символу</h2>
+<div class="box">
+    <p class="task">Функція повертає кількість входжень певного символу в рядок. Приклад: "hello world", "o" → 2</p>
+    <label for="t4_str">Введіть рядок:</label>
+    <input type="text" id="t4_str" value="hello world">
+    <label for="t4_ch">Введіть символ:</label>
+    <input type="text" id="t4_ch" class="short" maxlength="1" value="o">
+    <br><button class="btn" id="t4_btn">Порахувати</button>
+    <div class="result" id="t4_result"></div>
+</div>
+
+<h2>Завдання 5. Обмін сусідніх символів</h2>
+<div class="box">
+    <p class="task">Функція змінює місцями кожні два сусідні символи. Приклад: "abcdef" → "badcfe"</p>
+    <label for="t5_str">Введіть рядок:</label>
+    <input type="text" id="t5_str" value="abcdef">
+    <br><button class="btn" id="t5_btn">Поміняти</button>
+    <div class="result" id="t5_result"></div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+function val(id) {
+    return document.getElementById(id).value;
+}
+
+function output(id, text, isError) {
+    let el = document.getElementById(id);
+    el.className = isError ? "result error" : "result";
+    el.textContent = text;
+}
+
+function getLength(str) {
+    return str.length;
+}
+
+function changeCase(str) {
+    return {
+        upper: str.toUpperCase(),
+        lower: str.toLowerCase()
+    };
+}
+
+function firstIndex(str, ch) {
+    return str.indexOf(ch);
+}
+
+function countChar(str, ch) {
+    let count = 0;
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === ch) count++;
+    }
+    return count;
+}
+
+function swapPairs(str) {
+    let res = "";
+    for (let i = 0; i < str.length; i += 2) {
+        if (i + 1 < str.length) {
+            res += str[i + 1] + str[i];
+        } else {
+            res += str[i];
+        }
+    }
+    return res;
+}
+
+document.getElementById("t1_btn").addEventListener("click", function () {
+    output("t1_result", "Довжина рядка: " + getLength(val("t1_str")));
+});
+
+document.getElementById("t2_btn").addEventListener("click", function () {
+    let r = changeCase(val("t2_str"));
+    output("t2_result", "Верхній регістр: " + r.upper + "\nНижній регістр: " + r.lower);
+});
+
+document.getElementById("t3_btn").addEventListener("click", function () {
+    let ch = val("t3_ch");
+    if (ch.length !== 1) {
+        output("t3_result", "Введіть рівно один символ!", true);
+        return;
+    }
+    output("t3_result", "Індекс першого входження \"" + ch + "\": " + firstIndex(val("t3_str"), ch));
+});
+
+document.getElementById("t4_btn").addEventListener("click", function () {
+    let ch = val("t4_ch");
+    if (ch.length !== 1) {
+        output("t4_result", "Введіть рівно один символ!", true);
+        return;
+    }
+    output("t4_result", "Символ \"" + ch + "\" зустрічається " + countChar(val("t4_str"), ch) + " раз(и)");
+});
+
+document.getElementById("t5_btn").addEventListener("click", function () {
+    output("t5_result", "Результат: " + swapPairs(val("t5_str")));
+});
+</SCRIPT>
+</BODY>
+</HTML>

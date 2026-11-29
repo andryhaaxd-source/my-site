@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №6. Завдання 8-10 (варіант 6)</TITLE>
+<LINK REL="stylesheet" HREF="style.css">
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №6. Завдання 8-10 (варіант 6)</h1>
+
+<h2>Завдання 8. Маніпуляції з рядками: паліндром</h2>
+<div class="box">
+    <p class="task">Функція перевіряє, чи є рядок паліндромом (ігноруючи регістр та пробіли). Приклад: "A man a plan a canal Panama" → true</p>
+    <label for="t8_str">Введіть рядок:</label>
+    <input type="text" id="t8_str" value="A man a plan a canal Panama">
+    <br><button class="btn" id="t8_btn">Перевірити</button>
+    <div class="result" id="t8_result"></div>
+</div>
+
+<h2>Завдання 9. Пошук та заміна: заміна першого входження символу</h2>
+<div class="box">
+    <p class="task">Функція замінює перше входження певного символу на інший символ. Приклад: "hello", "e", "a" → "hallo"</p>
+    <label for="t9_str">Введіть рядок:</label>
+    <input type="text" id="t9_str" value="hello">
+    <label for="t9_from">Символ, який замінити:</label>
+    <input type="text" id="t9_from" class="short" maxlength="1" value="e">
+    <label for="t9_to">Новий символ:</label>
+    <input type="text" id="t9_to" class="short" maxlength="1" value="a">
+    <br><button class="btn" id="t9_btn">Замінити</button>
+    <div class="result" id="t9_result"></div>
+</div>
+
+<h2>Завдання 10. Робота з підрядками: підрядок, що повторюється найбільше разів</h2>
+<div class="box">
+    <p class="task">Функція знаходить підрядок, який повторюється найбільше разів. Приклад: "aaabbbcccaaa" → "aaa"</p>
+    <label for="t10_str">Введіть рядок:</label>
+    <input type="text" id="t10_str" value="aaabbbcccaaa">
+    <br><button class="btn" id="t10_btn">Знайти</button>
+    <div class="result" id="t10_result"></div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+function isPalindrome(str) {
+    let clean = str.replace(/\s/g, "").toLowerCase();
+    let reversed = clean.split("").reverse().join("");
+    return clean === reversed;
+}
+
+function replaceFirst(str, from, to) {
+    let index = str.indexOf(from);
+    if (index === -1) return str;
+    return str.slice(0, index) + to + str.slice(index + 1);
+}
+
+function countOccurrences(str, sub) {
+    return str.split(sub).length - 1;
+}
+
+function mostRepeated(str) {
+    let best = "";
+    let bestCount = 1;
+
+    for (let len = 2; len <= str.length / 2; len++) {
+        for (let i = 0; i + len <= str.length; i++) {
+            let sub = str.substring(i, i + len);
+            let count = countOccurrences(str, sub);
+
+            if (count > bestCount || (count === bestCount && count > 1 && sub.length > best.length)) {
+                best = sub;
+                bestCount = count;
+            }
+        }
+    }
+
+    return { sub: best, count: bestCount };
+}
+
+function output(id, text, isError) {
+    let el = document.getElementById(id);
+    el.className = isError ? "result error" : "result";
+    el.textContent = text;
+}
+
+document.getElementById("t8_btn").addEventListener("click", function () {
+    let str = document.getElementById("t8_str").value;
+    if (str.trim() === "") {
+        output("t8_result", "Введіть рядок!", true);
+        return;
+    }
+    let res = isPalindrome(str);
+    output("t8_result", "isPalindrome: " + res + (res ? " — рядок є паліндромом" : " — рядок не є паліндромом"));
+});
+
+document.getElementById("t9_btn").addEventListener("click", function () {
+    let str = document.getElementById("t9_str").value;
+    let from = document.getElementById("t9_from").value;
+    let to = document.getElementById("t9_to").value;
+
+    if (from.length !== 1 || to.length !== 1) {
+        output("t9_result", "У полях символів має бути рівно по одному символу!", true);
+        return;
+    }
+
+    if (str.indexOf(from) === -1) {
+        output("t9_result", "Символ \"" + from + "\" не знайдено. Рядок без змін: \"" + str + "\"");
+    } else {
+        output("t9_result", "Результат: \"" + replaceFirst(str, from, to) + "\"");
+    }
+});
+
+document.getElementById("t10_btn").addEventListener("click", function () {
+    let r = mostRepeated(document.getElementById("t10_str").value);
+    if (r.sub === "") {
+        output("t10_result", "У рядку немає підрядка, який повторюється більше одного разу.", true);
+        return;
+    }
+    output("t10_result", "Результат: \"" + r.sub + "\" (повторюється " + r.count + " раз(и))");
+});
+</SCRIPT>
+</BODY>
+</HTML>
