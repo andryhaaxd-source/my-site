@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Завдання 7. Інші способи селекціонування імен</TITLE>
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<p>Відкрийте консоль (F12 → вкладка Console), щоб побачити результат.</p>
+
+<SCRIPT LANGUAGE="JavaScript">
+let names = ["Andrii", "Oleh", "Maria", "Ivan", "Taras", "Emma", "Bohdan", "Uliana", "Yurii", "Kateryna"];
+let vowels = ["a", "e", "i", "o", "u"];
+
+console.log("=== Спосіб 1: якщо ім'я починається з голосної - Goodbye, інакше - Hello ===");
+for (let i = 0; i < names.length; i++) {
+    let firstLetter = names[i][0].toLowerCase();
+    if (vowels.includes(firstLetter)) {
+        console.log("Goodbye " + names[i]);
+    } else {
+        console.log("Hello " + names[i]);
+    }
+}
+
+let threshold = 500;
+console.log("");
+console.log("=== Спосіб 2: рахуємо суму ASCII-кодів усіх літер імені. " +
+            "Якщо сума більша за поріг " + threshold + " - Goodbye, інакше - Hello ===");
+
+for (let i = 0; i < names.length; i++) {
+    let sum = 0;
+    for (let k = 0; k < names[i].length; k++) {
+        sum += names[i].charCodeAt(k);
+    }
+
+    if (sum > threshold) {
+        console.log("Goodbye %s (сума ASCII = %d)", names[i], sum);
+    } else {
+        console.log("Hello %s (сума ASCII = %d)", names[i], sum);
+    }
+}
+</SCRIPT>
+</BODY>
+</HTML>

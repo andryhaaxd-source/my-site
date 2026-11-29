@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Завдання 6. Hello / Goodbye</TITLE>
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<p>Відкрийте консоль (F12 → вкладка Console), щоб побачити результат.</p>
+
+<SCRIPT LANGUAGE="JavaScript">
+let names = ["Andrii", "Oleh", "Maria", "Ivan", "Taras", "Emma", "Bohdan", "Uliana", "Yurii", "Kateryna"];
+
+let vowels = ["a", "e", "i", "o", "u"];
+
+for (let i = 0; i < names.length; i++) {
+    let firstLetter = names[i][0].toLowerCase();
+
+    if (vowels.includes(firstLetter)) {
+        console.log("Goodbye " + names[i]);
+    } else {
+        console.log("Hello " + names[i]);
+    }
+}
+</SCRIPT>
+</BODY>
+</HTML>

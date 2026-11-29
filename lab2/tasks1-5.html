@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №2. Завдання 1-5</TITLE>
+<STYLE>
+    body { font-family: Arial, sans-serif; background: #f3f3f3; margin: 0; padding: 20px 60px; }
+    .card { background: white; border-radius: 8px; padding: 6px 18px 18px; margin-bottom: 18px; max-width: 820px; }
+    .calc-table { border-collapse: collapse; }
+    .calc-table td { padding: 3px; }
+    #display { width: 196px; font-size: 20px; text-align: right; }
+    .key { width: 46px; height: 40px; font-size: 18px; }
+    #test_div { color: #555; }
+</STYLE>
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №2</h1>
+<h2>Створення динамічних інтерфейсів засобами JavaScript. DevTools</h2>
+
+<div class="card">
+    <h3>Завдання 1. Годинник (формат hour:min:sec-year:moun:day)</h3>
+    <FORM NAME="clockForm">
+        Час і дата:
+        <INPUT TYPE="text" NAME="datetime" SIZE="25" VALUE="" readonly>
+    </FORM>
+</div>
+
+<div class="card">
+    <h3>Завдання 2. Калькулятор</h3>
+    <FORM NAME="calc">
+    <TABLE CLASS="calc-table">
+        <TR>
+            <TD COLSPAN="4"><INPUT TYPE="text" NAME="display" ID="display" readonly></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="C" onClick="clearAll()"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="←" onClick="backspace()"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="(" onClick="press('(')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE=")" onClick="press(')')"></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="7" onClick="press('7')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="8" onClick="press('8')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="9" onClick="press('9')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="/" onClick="press('/')"></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="4" onClick="press('4')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="5" onClick="press('5')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="6" onClick="press('6')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="*" onClick="press('*')"></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="1" onClick="press('1')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="2" onClick="press('2')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="3" onClick="press('3')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="-" onClick="press('-')"></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="0" onClick="press('0')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="." onClick="press('.')"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="=" onClick="calculate()"></TD>
+            <TD><INPUT TYPE="button" CLASS="key" VALUE="+" onClick="press('+')"></TD>
+        </TR>
+    </TABLE>
+    </FORM>
+</div>
+
+<div class="card">
+    <h3>Завдання 3. Таблиця текстових елементів (варіант 16: сума всіх елементів)</h3>
+    <FORM ID="main_form">
+    <TABLE>
+        <TR>
+            <TD>Кількість рядків</TD>
+            <TD><INPUT TYPE="text" ID="t_str" VALUE="5"></TD>
+        </TR>
+        <TR>
+            <TD>Кількість стовпців</TD>
+            <TD><INPUT TYPE="text" ID="t_stb" VALUE="5"></TD>
+        </TR>
+        <TR>
+            <TD><INPUT TYPE="button" onClick="fun();" VALUE="Побудувати матрицю"></TD>
+            <TD><INPUT TYPE="button" onClick="fun_build();" VALUE="Розрахувати"></TD>
+        </TR>
+    </TABLE>
+    <BR>
+    <DIV ID="main_div"></DIV>
+    <BR>
+    <DIV ID="result" STYLE="font-size: 18px;"></DIV>
+    </FORM>
+</div>
+
+<div class="card">
+    <h3>Завдання 4. console.log()</h3>
+    <p>Результат виводиться у консоль (F12 → вкладка Console).</p>
+    <INPUT TYPE="button" VALUE="Виконати ще раз" onClick="task4()">
+</div>
+
+<div class="card">
+    <h3>Завдання 5. Методи console</h3>
+    <p>Результат виводиться у консоль (F12 → вкладка Console).</p>
+    <div id="test_div">
+        <p>Тестовий абзац для <b>console.dirxml()</b></p>
+    </div>
+    <INPUT TYPE="button" VALUE="Виконати ще раз" onClick="task5()">
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+function two(n) {
+    return (n < 10) ? "0" + n : "" + n;
+}
+
+function clock() {
+    let now = new Date();
+    let timeStr = two(now.getHours()) + ":" + two(now.getMinutes()) + ":" + two(now.getSeconds());
+    let dateStr = now.getFullYear() + ":" + two(now.getMonth() + 1) + ":" + two(now.getDate());
+    document.clockForm.datetime.value = timeStr + "-" + dateStr;
+    setTimeout(clock, 1000);
+}
+
+function press(symbol) {
+    document.calc.display.value += symbol;
+}
+
+function clearAll() {
+    document.calc.display.value = "";
+}
+
+function backspace() {
+    let v = document.calc.display.value;
+    document.calc.display.value = v.substring(0, v.length - 1);
+}
+
+function calculate() {
+    let expr = document.calc.display.value;
+    if (expr === "") return;
+    try {
+        let result = eval(expr);
+        document.calc.display.value = isFinite(result) ? result : "Помилка";
+    } catch (e) {
+        document.calc.display.value = "Помилка";
+    }
+}
+
+let str, stb;
+
+function cellValue(i, j) {
+    return i * j;
+}
+
+function fun() {
+    str = parseInt(document.getElementById("t_str").value);
+    stb = parseInt(document.getElementById("t_stb").value);
+
+    if (isNaN(str) || isNaN(stb) || str < 1 || stb < 1) {
+        document.getElementById("main_div").innerHTML =
+            "<b style='color:red;'>Введіть додатні цілі числа!</b>";
+        return;
+    }
+
+    let res_str = "<table>\n";
+    for (let i = 1; i <= str; i++) {
+        res_str += "<tr>\n";
+        for (let j = 1; j <= stb; j++) {
+            res_str += "<td>";
+            res_str += "<input type=\"text\" size=\"5\" id=\"_" + i + "_" + j + "\" value=\"" + cellValue(i, j) + "\">";
+            res_str += "<\/td>\n";
+        }
+        res_str += "<\/tr>\n";
+    }
+    res_str += "<\/table>";
+    document.getElementById("main_div").innerHTML = res_str;
+    document.getElementById("result").innerHTML = "";
+}
+
+function fun_build() {
+    if (!str || !stb || !document.getElementById("_1_1")) {
+        document.getElementById("result").innerHTML =
+            "<b style='color:red;'>Спочатку побудуйте матрицю!</b>";
+        return;
+    }
+
+    let sum = 0;
+    for (let i = 1; i <= str; i++) {
+        for (let j = 1; j <= stb; j++) {
+            let v = parseFloat(document.getElementById("_" + i + "_" + j).value);
+            if (!isNaN(v)) sum += v;
+        }
+    }
+    document.getElementById("result").innerHTML =
+        "<b>Сума всіх елементів матриці = " + sum + "</b>";
+}
+
+function task4() {
+    console.log("===== Завдання 4 =====");
+    let a = 17;
+    let b = 5;
+
+    console.log("Остача від ділення " + a + " на " + b + " = " + (a % b));
+    console.log("a % b =", a % b);
+
+    console.log("Чи ділиться " + a + " на " + b + " без остачі?", (a % b) === 0);
+    let c = 20;
+    console.log("Чи ділиться " + c + " на " + b + " без остачі?", (c % b) === 0);
+
+    let arr = [10, 20, 30, 40];
+    console.log("Значення масиву: %d, %d, %d, %d", arr[0], arr[1], arr[2], arr[3]);
+    console.log("Перший елемент масиву як рядок: %s", arr[0]);
+    console.log("Масив з %d елементів, останній елемент: %s", arr.length, arr[arr.length - 1]);
+
+    let a1 = 5;
+    console.log("a1=" + a1);
+    console.log("a1=", a1);
+}
+
+function task5() {
+    console.log("===== Завдання 5 =====");
+    console.info("Це інформаційне повідомлення (console.info)");
+    console.warn("Це попередження (console.warn)");
+    console.error("Це повідомлення про помилку (console.error)");
+
+    let student = { name: "Андрій", group: 12, marks: [5, 4, 5] };
+    console.dir(student);
+
+    console.dirxml(document.getElementById("test_div"));
+
+    console.time("Цикл");
+    let sum = 0;
+    for (let i = 0; i < 1000000; i++) {
+        sum += i;
+    }
+    console.timeEnd("Цикл");
+    console.log("Сума чисел від 0 до 999999 =", sum);
+
+    console.profile("Мій профіль");
+    let arr = [];
+    for (let i = 0; i < 100000; i++) {
+        arr.push(Math.sqrt(i));
+    }
+    console.profileEnd("Мій профіль");
+
+    console.assert(2 + 2 === 4, "Цього повідомлення не буде, умова істинна");
+    console.assert(2 + 2 === 5, "Умова хибна: 2 + 2 не дорівнює 5");
+}
+
+clock();
+task4();
+task5();
+</SCRIPT>
+</BODY>
+</HTML>
