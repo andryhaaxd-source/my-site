@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №3. Завдання 1-6</TITLE>
+<STYLE>
+    body { font-family: Arial, sans-serif; font-size: 17px; background: #f3f3f3; margin: 0; padding: 20px 60px; }
+    .card { background: white; border-radius: 8px; padding: 6px 22px 22px; margin-bottom: 18px; max-width: 820px; }
+    .card td { padding: 5px; }
+    .card input[type="number"] { font-size: 17px; width: 120px; }
+
+    .calc { width: 330px; padding: 14px; background: #e8f3fc; border-radius: 8px; }
+    .screen { background: white; border: 3px solid #999; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; text-align: right; }
+    .current { font-size: 44px; color: #333; border-bottom: 1px solid #999; min-height: 52px; overflow: hidden; }
+    .history { font-size: 14px; color: #aaa; min-height: 18px; margin-top: 3px; }
+    .keys { display: grid; grid-template-columns: repeat(5, 58px); gap: 8px; }
+    .keys button { height: 52px; font-size: 24px; font-weight: bold; border: 1px solid #bbb; border-radius: 3px; cursor: pointer; }
+    .num { background: #eee; color: #0d4ea6; }
+    .op { background: #777; color: white; }
+    .gray { background: #aaa; color: white; }
+    .clear { background: #e00000; color: white; }
+    .equal { background: #005bb5; color: white; grid-row: span 2; height: auto !important; }
+    .eng { background: #4a8a4a; color: white; font-size: 18px !important; }
+    .keys button:active { opacity: 0.7; }
+    .eng-keys { margin-bottom: 8px; }
+    .mode-btn { margin-top: 12px; width: 314px; height: 40px; font-size: 16px; cursor: pointer; }
+
+    #photo { width: 400px; height: 300px; border: 2px solid #555; display: block; margin: 15px 0; }
+    .viewer button { font-size: 18px; padding: 8px 25px; margin-right: 10px; cursor: pointer; }
+    #counter { margin-top: 10px; }
+
+    #tree ul { list-style-type: none; padding-left: 25px; }
+    #tree a { text-decoration: none; color: #0d4ea6; font-weight: bold; }
+    #tree a:hover { text-decoration: underline; }
+
+    .part { border: 1px solid #ccc; padding: 6px 15px; margin-bottom: 12px; }
+    #toggle { font-size: 17px; padding: 8px 20px; cursor: pointer; margin-bottom: 12px; }
+</STYLE>
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №3</h1>
+<h2>Об'єктна модель документа (DOM). Обробники подій. JSON</h2>
+
+<div class="card">
+    <h3>Завдання 1. Площа трапеції (варіант 6)</h3>
+    <p>S = (a + b) / 2 · h</p>
+    <TABLE>
+        <TR><TD>Основа a</TD><TD><INPUT TYPE="number" ID="side_a" VALUE="4"></TD></TR>
+        <TR><TD>Основа b</TD><TD><INPUT TYPE="number" ID="side_b" VALUE="6"></TD></TR>
+        <TR><TD>Висота h</TD><TD><INPUT TYPE="number" ID="height" VALUE="3"></TD></TR>
+        <TR><TD>Площа</TD><TD><INPUT TYPE="text" ID="area" readonly></TD></TR>
+    </TABLE>
+</div>
+
+<div class="card">
+    <h3>Завдання 2. Простий калькулятор</h3>
+    <div class="calc" id="calc1"></div>
+</div>
+
+<div class="card">
+    <h3>Завдання 3. Простий / Інженерний калькулятор</h3>
+    <div class="calc" id="calc2"></div>
+</div>
+
+<div class="card viewer">
+    <h3>Завдання 4. Перегляд зображень</h3>
+    <img id="photo" src="" alt="Зображення">
+    <button id="prev">Назад</button>
+    <button id="next">Вперед</button>
+    <div id="counter"></div>
+</div>
+
+<div class="card">
+    <h3>Завдання 5. Дерево ієрархії</h3>
+    <div id="tree"></div>
+</div>
+
+<div class="card">
+    <h3>Завдання 6 (варіант 6)</h3>
+    <button id="toggle">Перейти в кінцевий стан</button>
+
+    <div class="part">
+        <h4>6.1. Список</h4>
+        <ul id="my-list">
+            <li>Перший елемент</li>
+            <li>Другий елемент</li>
+        </ul>
+    </div>
+
+    <div class="part">
+        <h4>6.2. Зображення</h4>
+        <img id="avatar" src="img/1.svg" width="160" height="120" alt="Початковий alt" title="Початковий title">
+        <p id="avatar-info"></p>
+    </div>
+
+    <div class="part">
+        <h4>6.3. Цитата</h4>
+        <p id="quote">Знання — це сила, а вміння їх застосовувати — мудрість.</p>
+    </div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+let inputA = document.getElementById("side_a");
+let inputB = document.getElementById("side_b");
+let inputH = document.getElementById("height");
+let areaOutput = document.getElementById("area");
+
+function calcArea() {
+    let a = parseFloat(inputA.value);
+    let b = parseFloat(inputB.value);
+    let h = parseFloat(inputH.value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(h) || a <= 0 || b <= 0 || h <= 0) {
+        areaOutput.value = "Невірні дані";
+        areaOutput.style.color = "red";
+        return;
+    }
+
+    areaOutput.value = parseFloat(((a + b) / 2 * h).toFixed(4));
+    areaOutput.style.color = "black";
+}
+
+inputA.addEventListener("input", calcArea);
+inputB.addEventListener("input", calcArea);
+inputH.addEventListener("input", calcArea);
+calcArea();
+
+function makeCalculator(root, withModeButton) {
+    root.innerHTML =
+        '<div class="screen"><div class="current">0</div><div class="history"></div></div>' +
+        '<div class="keys">' +
+        '<button class="num" data-digit="7">7</button><button class="num" data-digit="8">8</button><button class="num" data-digit="9">9</button>' +
+        '<button class="gray" data-act="back">→</button><button class="clear" data-act="clear">C</button>' +
+        '<button class="num" data-digit="4">4</button><button class="num" data-digit="5">5</button><button class="num" data-digit="6">6</button>' +
+        '<button class="op" data-op="*">×</button><button class="op" data-op="/">÷</button>' +
+        '<button class="num" data-digit="1">1</button><button class="num" data-digit="2">2</button><button class="num" data-digit="3">3</button>' +
+        '<button class="op" data-op="-">−</button><button class="equal" data-act="equal">=</button>' +
+        '<button class="gray" data-act="sign">+/-</button><button class="num" data-digit="0">0</button><button class="num" data-act="dot">.</button>' +
+        '<button class="op" data-op="+">+</button>' +
+        '</div>';
+
+    let currentEl = root.querySelector(".current");
+    let historyEl = root.querySelector(".history");
+    let keysEl = root.querySelector(".keys");
+
+    let current = "0";
+    let prev = null;
+    let operator = null;
+    let newNumber = false;
+    let symbols = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
+
+    function show() {
+        currentEl.textContent = current;
+    }
+
+    function format(x) {
+        if (!isFinite(x)) return "Помилка";
+        return String(parseFloat(x.toFixed(10)));
+    }
+
+    function compute(a, op, b) {
+        if (op === "+") return a + b;
+        if (op === "-") return a - b;
+        if (op === "*") return a * b;
+        if (op === "/") return a / b;
+        if (op === "^") return Math.pow(a, b);
+        return b;
+    }
+
+    function inputDigit(d) {
+        if (newNumber || current === "0" || current === "Помилка") {
+            current = d;
+            newNumber = false;
+        } else if (current === "-0") {
+            current = "-" + d;
+        } else {
+            current += d;
+        }
+        show();
+    }
+
+    function inputDot() {
+        if (newNumber || current === "Помилка") {
+            current = "0.";
+            newNumber = false;
+        } else if (!current.includes(".")) {
+            current += ".";
+        }
+        show();
+    }
+
+    function toggleSign() {
+        if (current === "Помилка") return;
+        current = current.startsWith("-") ? current.slice(1) : "-" + current;
+        show();
+    }
+
+    function backspace() {
+        if (newNumber || current === "Помилка") return;
+        current = current.slice(0, -1);
+        if (current === "" || current === "-") current = "0";
+        show();
+    }
+
+    function clearAll() {
+        current = "0";
+        prev = null;
+        operator = null;
+        newNumber = false;
+        historyEl.textContent = "";
+        show();
+    }
+
+    function setOperator(op) {
+        if (current === "Помилка") return;
+        if (operator !== null && !newNumber) {
+            current = format(compute(prev, operator, parseFloat(current)));
+            if (current === "Помилка") {
+                operator = null;
+                show();
+                return;
+            }
+        }
+        prev = parseFloat(current);
+        operator = op;
+        newNumber = true;
+        historyEl.textContent = format(prev) + symbols[op];
+        show();
+    }
+
+    function equals() {
+        if (operator === null || current === "Помилка") return;
+        let b = parseFloat(current);
+        let r = format(compute(prev, operator, b));
+        historyEl.textContent = format(prev) + symbols[operator] + format(b) + "=" + r;
+        current = r;
+        operator = null;
+        newNumber = true;
+        show();
+    }
+
+    function unary(name) {
+        if (current === "Помилка") return;
+        let x = parseFloat(current);
+        let r, text;
+
+        if (name === "sqrt") {
+            r = x < 0 ? NaN : Math.sqrt(x);
+            text = "√(" + format(x) + ")";
+        } else if (name === "sqr") {
+            r = x * x;
+            text = "(" + format(x) + ")²";
+        } else if (name === "sin") {
+            r = Math.sin(x * Math.PI / 180);
+            text = "sin(" + format(x) + "°)";
+        } else {
+            r = Math.cos(x * Math.PI / 180);
+            text = "cos(" + format(x) + "°)";
+        }
+
+        current = format(r);
+        historyEl.textContent = text + "=" + current;
+        newNumber = true;
+        show();
+    }
+
+    keysEl.querySelectorAll("[data-digit]").forEach(function (btn) {
+        btn.addEventListener("click", function () { inputDigit(btn.dataset.digit); });
+    });
+
+    keysEl.querySelectorAll("[data-op]").forEach(function (btn) {
+        btn.addEventListener("click", function () { setOperator(btn.dataset.op); });
+    });
+
+    let actions = { back: backspace, clear: clearAll, equal: equals, sign: toggleSign, dot: inputDot };
+    keysEl.querySelectorAll("[data-act]").forEach(function (btn) {
+        btn.addEventListener("click", actions[btn.dataset.act]);
+    });
+
+    if (!withModeButton) return;
+
+    let engineering = false;
+    let engKeys = null;
+    let modeBtn = document.createElement("button");
+    modeBtn.className = "mode-btn";
+    modeBtn.textContent = "Переключити на Інженерний";
+    root.appendChild(modeBtn);
+
+    function createEngKeys() {
+        let box = document.createElement("div");
+        box.className = "keys eng-keys";
+
+        let buttons = [
+            { text: "√x", action: function () { unary("sqrt"); } },
+            { text: "x²", action: function () { unary("sqr"); } },
+            { text: "xʸ", action: function () { setOperator("^"); } },
+            { text: "sin", action: function () { unary("sin"); } },
+            { text: "cos", action: function () { unary("cos"); } }
+        ];
+
+        buttons.forEach(function (b) {
+            let btn = document.createElement("button");
+            btn.className = "eng";
+            btn.textContent = b.text;
+            btn.addEventListener("click", b.action);
+            box.appendChild(btn);
+        });
+
+        return box;
+    }
+
+    modeBtn.addEventListener("click", function () {
+        if (!engineering) {
+            engKeys = createEngKeys();
+            root.insertBefore(engKeys, keysEl);
+            modeBtn.textContent = "Переключити на Простий";
+        } else {
+            engKeys.remove();
+            engKeys = null;
+            if (operator === "^") clearAll();
+            modeBtn.textContent = "Переключити на Інженерний";
+        }
+        engineering = !engineering;
+    });
+}
+
+makeCalculator(document.getElementById("calc1"), false);
+makeCalculator(document.getElementById("calc2"), true);
+
+let images = JSON.parse('["img/1.svg", "img/2.svg", "img/3.svg", "img/4.svg"]');
+let imgIndex = 0;
+let photo = document.getElementById("photo");
+let counter = document.getElementById("counter");
+
+function showImage() {
+    photo.setAttribute("src", images[imgIndex]);
+    counter.textContent = "Зображення " + (imgIndex + 1) + " з " + images.length + " (" + images[imgIndex] + ")";
+}
+
+document.getElementById("next").addEventListener("click", function () {
+    imgIndex++;
+    if (imgIndex >= images.length) imgIndex = 0;
+    showImage();
+});
+
+document.getElementById("prev").addEventListener("click", function () {
+    imgIndex--;
+    if (imgIndex < 0) imgIndex = images.length - 1;
+    showImage();
+});
+
+showImage();
+
+let treeData = {
+    "fruits": ["apple", "pineapple", "appricot", "pear", "lemon"],
+    "vegetables": ["potatoes", "beetroot", "carrots", "pear"]
+};
+
+let treeRoot = document.createElement("ul");
+
+for (let category in treeData) {
+    let li = document.createElement("li");
+    let link = document.createElement("a");
+    link.href = "#";
+    link.textContent = "▼ " + category + ":";
+
+    let sub = document.createElement("ul");
+    treeData[category].forEach(function (item) {
+        let subLi = document.createElement("li");
+        subLi.textContent = item + ";";
+        sub.appendChild(subLi);
+    });
+
+    link.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (sub.style.display === "none") {
+            sub.style.display = "block";
+            link.textContent = "▼ " + category + ":";
+        } else {
+            sub.style.display = "none";
+            link.textContent = "► " + category + ":";
+        }
+    });
+
+    li.appendChild(link);
+    li.appendChild(sub);
+    treeRoot.appendChild(li);
+}
+
+document.getElementById("tree").appendChild(treeRoot);
+
+let list = document.getElementById("my-list");
+let avatar = document.getElementById("avatar");
+let avatarInfo = document.getElementById("avatar-info");
+let quote = document.getElementById("quote");
+let toggleBtn = document.getElementById("toggle");
+
+let startList = list.innerHTML;
+let startAlt = avatar.getAttribute("alt");
+let startTitle = avatar.getAttribute("title");
+let finalState = false;
+
+function showAvatarInfo() {
+    avatarInfo.textContent = "alt = \"" + avatar.getAttribute("alt") + "\", title = \"" + avatar.getAttribute("title") + "\"";
+}
+
+toggleBtn.addEventListener("click", function () {
+    if (!finalState) {
+        list.innerHTML += "<li>Новий елемент</li>";
+        avatar.setAttribute("alt", "Аватар користувача");
+        avatar.setAttribute("title", "Це мій аватар");
+        quote.style.fontStyle = "italic";
+        quote.style.backgroundColor = "#f0f0f0";
+        toggleBtn.textContent = "Перейти в початковий стан";
+    } else {
+        list.innerHTML = startList;
+        avatar.setAttribute("alt", startAlt);
+        avatar.setAttribute("title", startTitle);
+        quote.style.fontStyle = "";
+        quote.style.backgroundColor = "";
+        toggleBtn.textContent = "Перейти в кінцевий стан";
+    }
+    finalState = !finalState;
+    showAvatarInfo();
+});
+
+showAvatarInfo();
+</SCRIPT>
+</BODY>
+</HTML>
