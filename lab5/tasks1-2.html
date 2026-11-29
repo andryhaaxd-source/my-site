@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №5. Регулярні вирази</TITLE>
+<STYLE>
+    body { font-family: Arial, sans-serif; font-size: 17px; background: #f3f3f3; margin: 0; padding: 20px 60px; }
+    .card { background: white; border-radius: 8px; padding: 6px 22px 22px; margin-bottom: 18px; max-width: 900px; }
+    td { padding: 8px 6px; vertical-align: middle; }
+    input[type="text"], input[type="password"] {
+        font-size: 16px; padding: 6px 8px; width: 240px;
+        border: 2px solid #aab4c0; border-radius: 4px; outline: none;
+    }
+    .valid { border-color: #2e9e44 !important; color: #222; }
+    .invalid { border-color: #d93025 !important; color: #d93025; }
+    .msg { color: #d93025; font-size: 14px; max-width: 330px; }
+    .msg img { vertical-align: middle; }
+    .btn { font-size: 17px; padding: 10px 22px; border: none; border-radius: 4px; background: #2c6fbb; color: white; cursor: pointer; }
+    .btn:hover { background: #1f5795; }
+    #summary { margin-top: 12px; font-weight: bold; }
+</STYLE>
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №5</h1>
+<h2>JavaScript. Регулярні вирази</h2>
+
+<div class="card">
+    <h3>Завдання 1. Виведення елементів e-mail</h3>
+    <SCRIPT LANGUAGE="JavaScript">
+    let s = "dwbyu@mail.ua";
+    let r = /^([a-z0-9]+)(\.[a-z0-9]+)*@([a-z0-9]+)(\.[a-z0-9]+)*$/i;
+    let a = s.match(r);
+
+    document.writeln("<p>Рядок: <b>" + s + "</b></p>");
+    document.writeln("<p>Регулярний вираз: <b>" + r + "</b></p>");
+
+    for (let i = 0; i < a.length; i++) {
+        document.writeln("<hr> a[" + i + "] " + a[i]);
+    }
+    </SCRIPT>
+</div>
+
+<div class="card">
+    <h3>Завдання 2. Форма реєстрації з перевіркою</h3>
+    <FORM NAME="regForm" ID="regForm">
+    <TABLE>
+        <TR>
+            <TD>E-mail:</TD>
+            <TD><INPUT TYPE="text" ID="email" placeholder="name@pnu.edu.ua"></TD>
+            <TD CLASS="msg" ID="email_msg"></TD>
+        </TR>
+        <TR>
+            <TD>Ім'я та прізвище:</TD>
+            <TD><INPUT TYPE="text" ID="fullname" placeholder="Андрій КРИШТАЛ"></TD>
+            <TD CLASS="msg" ID="fullname_msg"></TD>
+        </TR>
+        <TR>
+            <TD>Логін:</TD>
+            <TD><INPUT TYPE="text" ID="login" placeholder="andrii"></TD>
+            <TD CLASS="msg" ID="login_msg"></TD>
+        </TR>
+        <TR>
+            <TD>Пароль:</TD>
+            <TD><INPUT TYPE="password" ID="password"></TD>
+            <TD CLASS="msg" ID="password_msg"></TD>
+        </TR>
+        <TR>
+            <TD>Поштовий індекс:</TD>
+            <TD><INPUT TYPE="text" ID="zip" placeholder="76000"></TD>
+            <TD CLASS="msg" ID="zip_msg"></TD>
+        </TR>
+        <TR>
+            <TD></TD>
+            <TD COLSPAN="2"><INPUT TYPE="button" CLASS="btn" ID="checkBtn" VALUE="Перевірити"></TD>
+        </TR>
+    </TABLE>
+    </FORM>
+    <div id="summary"></div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+let rules = [
+    {
+        id: "email",
+        regex: /^[a-z0-9]+([._-][a-z0-9]+)*@pnu\.edu\.ua$/i,
+        message: "E-mail має містити символ @, після якого йде pnu.edu.ua (наприклад: name@pnu.edu.ua)"
+    },
+    {
+        id: "fullname",
+        regex: /^[A-ZА-ЯҐЄІЇ][a-zа-яґєії]+\s+[A-ZА-ЯҐЄІЇ]+$/,
+        message: "Лише літери (кирилиця або латина): у першому слові перша літера велика, інші маленькі; у другому слові всі літери великі (наприклад: Андрій КРИШТАЛ)"
+    },
+    {
+        id: "login",
+        regex: /^[a-zA-Z]+$/,
+        message: "Логін може містити лише латинські літери"
+    },
+    {
+        id: "password",
+        regex: /^(?=.*[a-zA-Zа-яА-ЯґєіїҐЄІЇ])(?=.*\d)(?=.*[_\-!@#$%^&*])\S{8,}$/,
+        message: "Мінімум 8 символів, серед них хоча б 1 літера, 1 цифра і 1 спецсимвол: _-!@#$%^&*"
+    },
+    {
+        id: "zip",
+        regex: /^\d{5}$/,
+        message: "Поштовий індекс має складатися з 5 цифр"
+    }
+];
+
+function checkField(rule) {
+    let input = document.getElementById(rule.id);
+    let msg = document.getElementById(rule.id + "_msg");
+    let value = input.value.trim();
+
+    msg.innerHTML = "";
+
+    if (rule.regex.test(value)) {
+        input.classList.remove("invalid");
+        input.classList.add("valid");
+
+        let img = document.createElement("img");
+        img.src = "img/ok.svg";
+        img.alt = "OK";
+        img.width = 24;
+        img.height = 24;
+        msg.appendChild(img);
+        return true;
+    }
+
+    input.classList.remove("valid");
+    input.classList.add("invalid");
+    msg.textContent = rule.message;
+    return false;
+}
+
+document.getElementById("checkBtn").addEventListener("click", function () {
+    let okCount = 0;
+    rules.forEach(function (rule) {
+        if (checkField(rule)) okCount++;
+    });
+
+    let summary = document.getElementById("summary");
+    if (okCount === rules.length) {
+        summary.textContent = "Усі поля заповнено правильно!";
+        summary.style.color = "#2e9e44";
+    } else {
+        summary.textContent = "Неправильно заповнено полів: " + (rules.length - okCount);
+        summary.style.color = "#d93025";
+    }
+});
+</SCRIPT>
+</BODY>
+</HTML>
