@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<TITLE>Лабораторна робота №4. Завдання 1-3</TITLE>
+<LINK REL="stylesheet" HREF="style.css">
+<STYLE>
+    body { background: #6b7480; }
+
+    .tabs-box {
+        background: #3d4550;
+        border: 1px solid #2b3138;
+        padding: 10px 10px 12px;
+        margin-top: 10px;
+    }
+
+    .tabs {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+    }
+
+    .tab {
+        padding: 10px 20px;
+        margin-right: 4px;
+        background: #5a4b3a;
+        color: #f3d27a;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: 3px 3px 0 0;
+        transition: background 0.3s;
+    }
+
+    .tab:hover { background: #6e5c47; }
+
+    .tab.active {
+        background: #f4f6f9;
+        color: #222;
+        cursor: default;
+    }
+
+    .tab-content {
+        display: none;
+        background: #f4f6f9;
+        padding: 20px;
+    }
+
+    .tab-content.active { display: block; }
+
+    .theory h3 { margin-bottom: 5px; color: #2c6fbb; }
+    .theory p { margin-top: 0; line-height: 1.5; }
+    .theory code { background: #e3e8ef; padding: 1px 5px; border-radius: 3px; }
+
+    h1.title { color: white; margin-bottom: 0; }
+    .subtitle { color: #cfd5dc; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+</STYLE>
+</HEAD>
+<BODY>
+<nav class="navbar">
+    <div class="navbar-inner">
+        <div class="logo">JS-Тест</div>
+        <button class="burger" id="burger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="menu" id="menu">
+            <li><a href="#" data-tab="test">Тестування</a></li>
+            <li><a href="#" data-tab="theory">Теоретичні відомості</a></li>
+            <li><a href="#" data-tab="test" data-scroll="result">Результати</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page">
+    <a href="../index.html" style="color:white;">До списку завдань</a>
+    <h1 class="title">Тест з основ JavaScript</h1>
+    <div class="subtitle">оберіть вкладку</div>
+
+    <div class="tabs-box">
+        <ul class="tabs">
+            <li class="tab active" data-tab="test">Тестування</li>
+            <li class="tab" data-tab="theory">Теоретичні відомості</li>
+        </ul>
+
+        <div class="tab-content active" id="test">
+            <div id="quiz"></div>
+        </div>
+
+        <div class="tab-content theory" id="theory">
+            <h3>Підключення JavaScript</h3>
+            <p>Код JavaScript додається на сторінку за допомогою тегу <code>&lt;script&gt;</code>:
+            або безпосередньо всередині тегу, або через атрибут <code>src</code> із зовнішнього файлу.</p>
+
+            <h3>Оголошення змінних</h3>
+            <p>Для оголошення змінних використовуються ключові слова <code>let</code> (змінну можна змінювати),
+            <code>const</code> (константа) та застаріле <code>var</code>. Слів <code>int</code> чи <code>define</code> у JavaScript немає.</p>
+
+            <h3>Пошук елементів у DOM</h3>
+            <p><code>getElementById()</code> і <code>querySelector()</code> повертають <b>один</b> елемент.
+            <code>getElementsByClassName()</code>, <code>getElementsByTagName()</code>, <code>getElementsByName()</code>
+            та <code>querySelectorAll()</code> повертають <b>колекцію</b> елементів.</p>
+
+            <h3>Події</h3>
+            <p>Події миші: <code>click</code>, <code>dblclick</code>, <code>mouseenter</code>, <code>mouseleave</code>, <code>mousemove</code>.
+            Події клавіатури: <code>keydown</code>, <code>keyup</code>. Обробник призначається методом <code>addEventListener()</code>.</p>
+
+            <h3>Формат JSON</h3>
+            <p><code>JSON.parse()</code> перетворює JSON-рядок на об'єкт JavaScript,
+            а <code>JSON.stringify()</code> — навпаки, об'єкт на рядок.</p>
+
+            <h3>Консоль браузера</h3>
+            <p>Вкладка Console відкривається клавішею F12. Повідомлення виводяться методами
+            <code>console.log()</code>, <code>console.warn()</code>, <code>console.error()</code> тощо.</p>
+        </div>
+    </div>
+</div>
+
+<SCRIPT SRC="quiz.js"></SCRIPT>
+<SCRIPT LANGUAGE="JavaScript">
+renderQuiz(document.getElementById("quiz"));
+
+let tabs = document.querySelectorAll(".tab");
+let contents = document.querySelectorAll(".tab-content");
+
+function openTab(id) {
+    tabs.forEach(function (t) {
+        t.classList.toggle("active", t.dataset.tab === id);
+    });
+    contents.forEach(function (c) {
+        c.classList.toggle("active", c.id === id);
+    });
+}
+
+tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+        openTab(tab.dataset.tab);
+    });
+});
+
+let burger = document.getElementById("burger");
+let menu = document.getElementById("menu");
+
+burger.addEventListener("click", function () {
+    menu.classList.toggle("open");
+    burger.classList.toggle("open");
+});
+
+menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+        e.preventDefault();
+        openTab(link.dataset.tab);
+        menu.classList.remove("open");
+        burger.classList.remove("open");
+        if (link.dataset.scroll) {
+            document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: "smooth" });
+        } else {
+            document.querySelector(".tabs-box").scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+</SCRIPT>
+</BODY>
+</HTML>
