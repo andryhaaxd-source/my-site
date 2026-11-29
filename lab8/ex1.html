@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота 8</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: #10172a;
+    }
+
+    .container {
+      width: min(90%, 700px);
+      padding: 30px 20px;
+      text-align: center;
+      background: #1b2945;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #66e3ff;
+    }
+
+    .stage {
+      position: relative;
+      height: 240px;
+      margin: 25px 0;
+      overflow: hidden;
+      border: 1px solid #456080;
+      border-radius: 18px;
+      background: #101b32;
+    }
+
+    .logo {
+      position: absolute;
+      top: 70px;
+      left: calc(50% - 45px);
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #66e3ff;
+      border-radius: 22px;
+      color: #66e3ff;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 0 25px #249acb;
+      z-index: 2;
+    }
+
+    .orb {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffcb69;
+    }
+
+    .orb.one {
+      top: 30px;
+      left: 30px;
+    }
+
+    .orb.two {
+      right: 35px;
+      bottom: 35px;
+      background: #ff6b9d;
+    }
+
+    .orb.three {
+      top: 45px;
+      right: 80px;
+      background: #9cffac;
+    }
+
+    #logoText {
+      min-height: 55px;
+      font-size: 21px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: #b9c9e5;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #toggle {
+      color: #10172a;
+      background: #66e3ff;
+    }
+
+    #toggle:hover {
+      background: #9aeeff;
+    }
+
+    #reset {
+      color: white;
+      background: #435675;
+    }
+
+    .hint {
+      color: #a9bad5;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>JavaScript-анімації</h1>
+    <p class="subtitle">Спеціальність: Інженерія програмного забезпечення</p>
+
+    <div class="stage" id="stage">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="orb three"></div>
+      <div class="logo" id="logo">IPZ</div>
+    </div>
+
+    <div id="logoText"></div>
+
+    <p class="subtitle">
+      Створення сучасних програмних рішень
+    </p>
+
+    <button id="toggle">Запустити анімацію</button>
+    <button id="reset">Скинути</button>
+
+    <p class="hint">
+      Натискай кнопку, щоб запускати та зупиняти анімацію.
+    </p>
+  </main>
+
+  <script>
+    const logo = document.getElementById("logo");
+    const stage = document.getElementById("stage");
+    const text = document.getElementById("logoText");
+    const toggle = document.getElementById("toggle");
+    const reset = document.getElementById("reset");
+    const orbs = document.querySelectorAll(".orb");
+
+    const message = "РОЗРОБКА ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ";
+
+    let running = false;
+    let frameId = null;
+    let startTime = null;
+    let lastTextTime = 0;
+    let shownLetters = 0;
+
+    function animate(time) {
+      if (!running) return;
+
+      if (startTime === null) startTime = time;
+
+      const elapsed = time - startTime;
+
+      // Рух і зміна розміру логотипа
+      const angle = elapsed / 700;
+      const scale = 1 + 0.13 * Math.sin(elapsed / 300);
+
+      logo.style.transform =
+        `translateY(${45 * Math.sin(angle)}px) rotate(${12 * Math.sin(angle)}deg) scale(${scale})`;
+
+      // Зміна кольору та прозорості
+      const hue = (elapsed / 20) % 360;
+      logo.style.borderColor = `hsl(${hue}, 90%, 70%)`;
+      logo.style.color = `hsl(${hue}, 90%, 75%)`;
+
+      // Рух фігур у різних напрямках
+      orbs.forEach((orb, index) => {
+        const direction = index === 1 ? -1 : 1;
+        const x = Math.sin(elapsed / 450 + index * 2) * 65;
+        const y = Math.cos(elapsed / 500 + index) * 65;
+
+        orb.style.transform =
+          `translate(${x * direction}px, ${y}px) scale(${1 + 0.5 * Math.abs(Math.sin(elapsed / 350 + index))})`;
+      });
+
+      // Поява тексту посимвольно
+      if (time - lastTextTime > 100 && shownLetters < message.length) {
+        shownLetters++;
+        text.textContent = message.slice(0, shownLetters);
+        lastTextTime = time;
+      }
+
+      // Створення нових декоративних частинок
+      if (Math.floor(elapsed / 500) > Math.floor((elapsed - 16) / 500)) {
+        createParticle();
+      }
+
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function createParticle() {
+      const particle = document.createElement("span");
+      particle.textContent = "✦";
+      particle.style.position = "absolute";
+      particle.style.left = Math.random() * 90 + 5 + "%";
+      particle.style.top = Math.random() * 80 + 10 + "%";
+      particle.style.color = "#66e3ff";
+      particle.style.fontSize = "20px";
+      particle.style.pointerEvents = "none";
+
+      stage.appendChild(particle);
+
+      setTimeout(() => particle.remove(), 1800);
+    }
+
+    function startAnimation() {
+      if (running) return;
+
+      running = true;
+      startTime = null;
+      lastTextTime = 0;
+      toggle.textContent = "Зупинити анімацію";
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+      running = false;
+
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+      }
+
+      toggle.textContent = "Запустити анімацію";
+    }
+
+    toggle.addEventListener("click", () => {
+      if (running) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    });
+
+    reset.addEventListener("click", () => {
+      stopAnimation();
+
+      logo.style.transform = "";
+      logo.style.borderColor = "";
+      logo.style.color = "";
+
+      orbs.forEach(orb => {
+        orb.style.transform = "";
+      });
+
+      stage.querySelectorAll("span").forEach(item => item.remove());
+
+      text.textContent = "";
+      shownLetters = 0;
+      startTime = null;
+    });
+  </script>
+</body>
+</html>
