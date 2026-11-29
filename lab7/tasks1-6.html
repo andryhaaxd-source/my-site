@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Лабораторна робота №7</TITLE>
+<LINK REL="stylesheet" HREF="style.css">
+</HEAD>
+<BODY>
+<a href="../index.html">До списку завдань</a>
+<h1>Лабораторна робота №7</h1>
+<h2>Робота з об'єктами. Date. Класи в JavaScript</h2>
+
+<div class="box">
+    <h3>Завдання 1. Об'єкт «Час»</h3>
+    <div class="clock" id="clock"></div>
+    <button class="btn" id="t1_show">Вивести час</button>
+
+    <div class="row">
+        <div><label for="t1_h">Години (0–23):</label><input type="number" id="t1_h" min="0" max="23" value="20"></div>
+        <div><label for="t1_m">Хвилини (0–59):</label><input type="number" id="t1_m" min="0" max="59" value="30"></div>
+        <div><label for="t1_s">Секунди (0–59):</label><input type="number" id="t1_s" min="0" max="59" value="45"></div>
+    </div>
+    <button class="btn" id="t1_set">Встановити час</button>
+
+    <label for="t1_add">Кількість секунд, на яку змінити час (можна від'ємну):</label>
+    <input type="number" id="t1_add" value="30">
+    <button class="btn" id="t1_addBtn">Змінити час</button>
+    <div class="result" id="t1_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 2.1. Виведення поточної дати, дня тижня і часу</h3>
+    <button class="btn" id="t21_btn">Виконати</button>
+    <div class="result" id="t21_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 2.2. Останній день місяця</h3>
+    <div class="row">
+        <div><label for="t22_year">Рік:</label><input type="number" id="t22_year" value="2024"></div>
+        <div><label for="t22_month">Номер місяця (1–12):</label><input type="number" id="t22_month" min="1" max="12" value="2"></div>
+    </div>
+    <button class="btn" id="t22_btn">Визначити</button>
+    <div class="result" id="t22_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 2.3. Секунди від початку дня і до наступного дня</h3>
+    <button class="btn" id="t23_btn">Обчислити</button>
+    <div class="result" id="t23_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 3. Клас Car</h3>
+    <div class="row">
+        <div><label for="t3_brand">Марка (brand):</label><input type="text" id="t3_brand" value="Toyota"></div>
+        <div><label for="t3_model">Модель (model):</label><input type="text" id="t3_model" value="Camry"></div>
+        <div><label for="t3_year">Рік випуску (year):</label><input type="number" id="t3_year" value="2020"></div>
+    </div>
+    <button class="btn" id="t3_btn">info()</button>
+    <div class="result" id="t3_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 4. Клас ElectricCar (наслідується від Car)</h3>
+    <div class="row">
+        <div><label for="t4_brand">Марка (brand):</label><input type="text" id="t4_brand" value="Tesla"></div>
+        <div><label for="t4_model">Модель (model):</label><input type="text" id="t4_model" value="Model 3"></div>
+    </div>
+    <div class="row">
+        <div><label for="t4_year">Рік випуску (year):</label><input type="number" id="t4_year" value="2022"></div>
+        <div><label for="t4_battery">Ємність батареї, kWh (battery):</label><input type="number" id="t4_battery" value="75"></div>
+    </div>
+    <button class="btn" id="t4_info">info()</button>
+    <button class="btn" id="t4_charge">charge()</button>
+    <div class="result" id="t4_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 5. Статичний метод MathHelper.add()</h3>
+    <div class="row">
+        <div><label for="t5_a">Число a:</label><input type="number" id="t5_a" value="5"></div>
+        <div><label for="t5_b">Число b:</label><input type="number" id="t5_b" value="7"></div>
+    </div>
+    <button class="btn" id="t5_btn">MathHelper.add(a, b)</button>
+    <div class="result" id="t5_result"></div>
+</div>
+
+<div class="box">
+    <h3>Завдання 6. Класи User і Admin (варіант 6)</h3>
+    <FORM ID="usersForm">
+        <fieldset>
+            <legend>Адміністратор</legend>
+            <div class="row">
+                <div><label for="a_name">Ім'я користувача (username):</label><input type="text" id="a_name" value="andrii_admin"></div>
+                <div><label for="a_email">Електронна пошта (email):</label><input type="text" id="a_email" value="admin@site.com"></div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Користувач 1</legend>
+            <div class="row">
+                <div><label for="u1_name">Ім'я користувача (username):</label><input type="text" id="u1_name" value="olena"></div>
+                <div><label for="u1_email">Електронна пошта (email):</label><input type="text" id="u1_email" value="olena@gmail.com"></div>
+                <div><label for="u1_role">Роль (role):</label><input type="text" id="u1_role" value="user"></div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Користувач 2</legend>
+            <div class="row">
+                <div><label for="u2_name">Ім'я користувача (username):</label><input type="text" id="u2_name" value="taras"></div>
+                <div><label for="u2_email">Електронна пошта (email):</label><input type="text" id="u2_email" value="taras@ukr.net"></div>
+                <div><label for="u2_role">Роль (role):</label><input type="text" id="u2_role" value="moderator"></div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Користувач 3</legend>
+            <div class="row">
+                <div><label for="u3_name">Ім'я користувача (username):</label><input type="text" id="u3_name" value="spammer"></div>
+                <div><label for="u3_email">Електронна пошта (email):</label><input type="text" id="u3_email" value="spam@mail.com"></div>
+                <div><label for="u3_role">Роль (role):</label><input type="text" id="u3_role" value="user"></div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Блокування</legend>
+            <label for="ban_name">Ім'я користувача, якого адміністратор має заблокувати:</label>
+            <input type="text" id="ban_name" value="spammer">
+        </fieldset>
+
+        <button type="button" class="btn" id="t6_show">Показати інформацію</button>
+        <button type="button" class="btn btn-gray" id="t6_clear">Очистити поля</button>
+    </FORM>
+    <div class="result" id="t6_result"></div>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+function el(id) {
+    return document.getElementById(id);
+}
+
+function output(id, text, isError) {
+    el(id).className = isError ? "result error" : "result";
+    el(id).textContent = text;
+}
+
+let now = new Date();
+
+let time = {
+    hours: now.getHours(),
+    minutes: now.getMinutes(),
+    seconds: now.getSeconds(),
+
+    two: function (n) {
+        return n < 10 ? "0" + n : "" + n;
+    },
+
+    toString: function () {
+        return this.two(this.hours) + ":" + this.two(this.minutes) + ":" + this.two(this.seconds);
+    },
+
+    show: function () {
+        el("clock").textContent = this.toString();
+    },
+
+    set: function (h, m, s) {
+        this.hours = h;
+        this.minutes = m;
+        this.seconds = s;
+    },
+
+    addSeconds: function (sec) {
+        let total = this.hours * 3600 + this.minutes * 60 + this.seconds + sec;
+        let day = 24 * 3600;
+        total = ((total % day) + day) % day;
+
+        this.hours = Math.floor(total / 3600);
+        this.minutes = Math.floor((total % 3600) / 60);
+        this.seconds = total % 60;
+    }
+};
+
+time.show();
+
+el("t1_show").addEventListener("click", function () {
+    time.show();
+});
+
+el("t1_set").addEventListener("click", function () {
+    let h = parseInt(el("t1_h").value);
+    let m = parseInt(el("t1_m").value);
+    let s = parseInt(el("t1_s").value);
+
+    if (isNaN(h) || isNaN(m) || isNaN(s) || h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) {
+        output("t1_result", "Невірний час! Години 0–23, хвилини та секунди 0–59.", true);
+        return;
+    }
+
+    time.set(h, m, s);
+    time.show();
+    output("t1_result", "Час встановлено: " + time.toString());
+});
+
+el("t1_addBtn").addEventListener("click", function () {
+    let sec = parseInt(el("t1_add").value);
+    if (isNaN(sec)) {
+        output("t1_result", "Введіть ціле число секунд!", true);
+        return;
+    }
+
+    let before = time.toString();
+    time.addSeconds(sec);
+    time.show();
+    output("t1_result", before + (sec >= 0 ? " + " : " − ") + Math.abs(sec) + " с = " + time.toString());
+});
+
+let monthNames = ["січня", "лютого", "березня", "квітня", "травня", "червня",
+                  "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+let monthNamesNom = ["січень", "лютий", "березень", "квітень", "травень", "червень",
+                     "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"];
+let dayNames = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п'ятниця", "субота"];
+
+function two(n) {
+    return n < 10 ? "0" + n : "" + n;
+}
+
+function showCurrentDate() {
+    let d = new Date();
+    let text = "Дата: " + d.getDate() + " " + monthNames[d.getMonth()] + " " + d.getFullYear() + " року\n";
+    text += "День тижня: " + dayNames[d.getDay()] + "\n";
+    text += "Час: " + two(d.getHours()) + ":" + two(d.getMinutes());
+    output("t21_result", text);
+}
+
+function getLastDayOfMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+}
+
+function getSecondsInfo() {
+    let current = new Date();
+    let startOfDay = new Date(current.getFullYear(), current.getMonth(), current.getDate());
+    let startOfNextDay = new Date(current.getFullYear(), current.getMonth(), current.getDate() + 1);
+
+    return {
+        passed: Math.floor((current - startOfDay) / 1000),
+        left: Math.ceil((startOfNextDay - current) / 1000)
+    };
+}
+
+el("t21_btn").addEventListener("click", showCurrentDate);
+
+el("t22_btn").addEventListener("click", function () {
+    let year = parseInt(el("t22_year").value);
+    let month = parseInt(el("t22_month").value);
+
+    if (isNaN(year) || isNaN(month) || month < 1 || month > 12) {
+        output("t22_result", "Введіть рік і номер місяця від 1 до 12!", true);
+        return;
+    }
+
+    output("t22_result", "Останній день місяця (" + monthNamesNom[month - 1] + " " + year + "): " + getLastDayOfMonth(year, month));
+});
+
+el("t23_btn").addEventListener("click", function () {
+    let info = getSecondsInfo();
+    output("t23_result",
+        "Від початку сьогоднішнього дня пройшло: " + info.passed + " с\n" +
+        "До початку наступного дня залишилось: " + info.left + " с");
+});
+
+class Car {
+    constructor(brand, model, year) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+    }
+
+    info() {
+        return `Авто: ${this.brand} ${this.model}, ${this.year} року.`;
+    }
+}
+
+class ElectricCar extends Car {
+    constructor(brand, model, year, battery) {
+        super(brand, model, year);
+        this.battery = battery;
+    }
+
+    charge() {
+        return `${this.brand} ${this.model} заряджається... Батарея: ${this.battery} kWh`;
+    }
+}
+
+class MathHelper {
+    static add(a, b) {
+        return a + b;
+    }
+}
+
+el("t3_btn").addEventListener("click", function () {
+    let brand = el("t3_brand").value.trim();
+    let model = el("t3_model").value.trim();
+    let year = parseInt(el("t3_year").value);
+
+    if (brand === "" || model === "" || isNaN(year)) {
+        output("t3_result", "Заповніть усі поля!", true);
+        return;
+    }
+
+    const car1 = new Car(brand, model, year);
+    output("t3_result", car1.info());
+});
+
+function createElectricCar() {
+    let brand = el("t4_brand").value.trim();
+    let model = el("t4_model").value.trim();
+    let year = parseInt(el("t4_year").value);
+    let battery = parseFloat(el("t4_battery").value);
+
+    if (brand === "" || model === "" || isNaN(year) || isNaN(battery)) return null;
+    return new ElectricCar(brand, model, year, battery);
+}
+
+el("t4_info").addEventListener("click", function () {
+    const tesla = createElectricCar();
+    if (tesla === null) {
+        output("t4_result", "Заповніть усі поля!", true);
+        return;
+    }
+    output("t4_result", tesla.info());
+});
+
+el("t4_charge").addEventListener("click", function () {
+    const tesla = createElectricCar();
+    if (tesla === null) {
+        output("t4_result", "Заповніть усі поля!", true);
+        return;
+    }
+    output("t4_result", tesla.charge());
+});
+
+el("t5_btn").addEventListener("click", function () {
+    let a = parseFloat(el("t5_a").value);
+    let b = parseFloat(el("t5_b").value);
+
+    if (isNaN(a) || isNaN(b)) {
+        output("t5_result", "Введіть два числа!", true);
+        return;
+    }
+
+    output("t5_result", "MathHelper.add(" + a + ", " + b + ") = " + MathHelper.add(a, b));
+});
+
+class User {
+    static count = 0;
+
+    static isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    constructor(username, email, role) {
+        this.username = username;
+        this.email = email;
+        this.role = role;
+        this.banned = false;
+        User.count++;
+    }
+
+    showInfo() {
+        let status = this.banned ? "ЗАБЛОКОВАНИЙ" : "активний";
+        return `Користувач: ${this.username} | Email: ${this.email} | Роль: ${this.role} | Статус: ${status}`;
+    }
+}
+
+class Admin extends User {
+    constructor(username, email) {
+        super(username, email, "admin");
+    }
+
+    banUser(user) {
+        if (!user) {
+            return `Адміністратор ${this.username}: користувача з таким іменем не знайдено.`;
+        }
+        if (user instanceof Admin) {
+            return `Адміністратор ${this.username}: не можна заблокувати іншого адміністратора (${user.username}).`;
+        }
+        if (user.banned) {
+            return `Адміністратор ${this.username}: користувач ${user.username} уже заблокований.`;
+        }
+        user.banned = true;
+        return `Адміністратор ${this.username} заблокував користувача ${user.username}.`;
+    }
+}
+
+function val(id) {
+    return el(id).value.trim();
+}
+
+el("t6_show").addEventListener("click", function () {
+    let errors = [];
+
+    let data = [
+        { label: "Адміністратор", name: val("a_name"), email: val("a_email"), role: "admin" },
+        { label: "Користувач 1", name: val("u1_name"), email: val("u1_email"), role: val("u1_role") },
+        { label: "Користувач 2", name: val("u2_name"), email: val("u2_email"), role: val("u2_role") },
+        { label: "Користувач 3", name: val("u3_name"), email: val("u3_email"), role: val("u3_role") }
+    ];
+
+    data.forEach(function (d) {
+        if (d.name === "" || d.email === "" || d.role === "") {
+            errors.push(d.label + ": заповніть усі поля");
+        } else if (!User.isValidEmail(d.email)) {
+            errors.push(d.label + ": невірний формат email");
+        }
+    });
+
+    if (errors.length > 0) {
+        output("t6_result", errors.join("\n"), true);
+        return;
+    }
+
+    User.count = 0;
+
+    const admin = new Admin(data[0].name, data[0].email);
+    const users = [
+        new User(data[1].name, data[1].email, data[1].role),
+        new User(data[2].name, data[2].email, data[2].role),
+        new User(data[3].name, data[3].email, data[3].role)
+    ];
+
+    let all = [admin].concat(users);
+    let text = "Список до блокування:\n";
+    all.forEach(function (u) {
+        text += "  " + u.showInfo() + "\n";
+    });
+
+    let banName = val("ban_name");
+    if (banName !== "") {
+        let target = all.find(function (u) { return u.username === banName; });
+        text += "\n" + admin.banUser(target) + "\n";
+
+        text += "\nСписок після блокування:\n";
+        all.forEach(function (u) {
+            text += "  " + u.showInfo() + "\n";
+        });
+    }
+
+    text += "\nУсього створено користувачів (статичне поле User.count): " + User.count;
+    output("t6_result", text);
+});
+
+el("t6_clear").addEventListener("click", function () {
+    document.querySelectorAll("#usersForm input[type='text']").forEach(function (input) {
+        input.value = "";
+    });
+    output("t6_result", "");
+});
+</SCRIPT>
+</BODY>
+</HTML>
